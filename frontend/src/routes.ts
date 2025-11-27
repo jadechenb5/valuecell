@@ -28,6 +28,7 @@ export default [
       index("app/setting/models.tsx"),
       route("/general", "app/setting/general.tsx"),
       route("/memory", "app/setting/memory.tsx"),
+      route("/language", "app/setting/language/page.tsx"),
     ]),
   ]),
 

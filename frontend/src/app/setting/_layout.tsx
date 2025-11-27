@@ -1,4 +1,4 @@
-import { Brain, Cpu, Settings } from "lucide-react";
+import { Brain, Cpu, Globe, Settings } from "lucide-react";
 import { NavLink, Outlet, useLocation } from "react-router";
 import {
   Item,
@@ -28,12 +28,12 @@ const settingNavItems = [
     label: "Memory",
     path: "/setting/memory",
   },
-  // {
-  //   id: "language",
-  //   icon: Globe,
-  //   label: "Language",
-  //   path: "/setting/language",
-  // },
+  {
+    id: "language",
+    icon: Globe,
+    label: "Language",
+    path: "/setting/language",
+  },
   // {
   //   id: "about",
   //   icon: Info,

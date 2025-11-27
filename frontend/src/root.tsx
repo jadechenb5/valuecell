@@ -1,5 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import "@/lib/i18n";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Suspense } from "react";
 import AppSidebar from "@/components/valuecell/app-sidebar";
 import { Toaster } from "./components/ui/sonner";
 
@@ -49,17 +51,19 @@ export default function Root() {
     <QueryClientProvider client={queryClient}>
       <BackendHealthCheck>
         <SidebarProvider>
-          <div className="fixed flex size-full overflow-hidden">
-            <AppSidebar />
+          <Suspense fallback={<div className="flex h-screen w-screen items-center justify-center">Loading...</div>}>
+            <div className="fixed flex size-full overflow-hidden">
+              <AppSidebar />
 
-            <main
-              className="relative flex flex-1 overflow-hidden"
-              id="main-content"
-            >
-              <Outlet />
-            </main>
-            <Toaster />
-          </div>
+              <main
+                className="relative flex flex-1 overflow-hidden"
+                id="main-content"
+              >
+                <Outlet />
+              </main>
+              <Toaster />
+            </div>
+          </Suspense>
         </SidebarProvider>
         <AutoUpdateCheck />
       </BackendHealthCheck>

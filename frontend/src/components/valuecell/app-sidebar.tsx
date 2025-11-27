@@ -6,6 +6,7 @@ import {
   useMemo,
 } from "react";
 import { NavLink, useLocation } from "react-router";
+import { useTranslation } from "react-i18next";
 import { useGetAgentList } from "@/api/agent";
 import {
   ChartBarVertical,
@@ -127,6 +128,7 @@ const SidebarMenuItem: FC<SidebarItemProps> = ({
 };
 
 const AppSidebar: FC = () => {
+  const { t } = useTranslation();
   const pathArray = useLocation().pathname.split("/");
 
   const prefix = useMemo(() => {
@@ -145,19 +147,19 @@ const AppSidebar: FC = () => {
         {
           id: "home",
           icon: Logo,
-          label: "Home",
+          label: t("sidebar.home", "Home"),
           to: "/home",
         },
         {
           id: "strategy",
           icon: StrategyAgent,
-          label: "Strategy",
+          label: t("sidebar.strategy", "Strategy"),
           to: "/agent/StrategyAgent",
         },
         {
           id: "market",
           icon: ChartBarVertical,
-          label: "Market",
+          label: t("sidebar.market", "Market"),
           to: "/market",
         },
       ],
@@ -165,12 +167,12 @@ const AppSidebar: FC = () => {
         {
           id: "setting",
           icon: Setting,
-          label: "Setting",
+          label: t("sidebar.setting", "Setting"),
           to: "/setting",
         },
       ],
     };
-  }, []);
+  }, [t]);
 
   const { data: agentList } = useGetAgentList({ enabled_only: "true" });
   const agentItems = useMemo(() => {

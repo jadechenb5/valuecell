@@ -54,4 +54,4 @@ export const API_QUERY_KEYS = {
  * Temporary language setting
  * @description This is a temporary language setting for the API.
  */
-export const USER_LANGUAGE = "en-US";
+export const USER_LANGUAGE = "zh-Hans";

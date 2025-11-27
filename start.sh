@@ -1,5 +1,5 @@
 #!/bin/bash
-set -Eeuo pipefail
+set -Euo pipefail
 
 # Simple project launcher with auto-install for bun and uv
 # - macOS: use Homebrew to install missing tools
@@ -18,6 +18,21 @@ warn()  { echo "[WARN]  $*"; }
 error() { echo "[ERR ]  $*" 1>&2; }
 
 command_exists() { command -v "$1" >/dev/null 2>&1; }
+
+kill_port_process() {
+  local port="$1"
+  local pid
+  if command_exists lsof; then
+    pid=$(lsof -ti :"$port" 2>/dev/null)
+    if [[ -n "$pid" ]]; then
+      warn "Port $port is in use by PID $pid. Killing..."
+      kill -9 $pid 2>/dev/null || true
+      success "Port $port freed."
+    fi
+  else
+    warn "lsof not found, skipping port check for $port"
+  fi
+}
 
 ensure_brew_on_macos() {
   if [[ "${OSTYPE:-}" == darwin* ]]; then
@@ -129,7 +144,7 @@ cleanup() {
   success "Stopped"
 }
 
-trap cleanup EXIT INT TERM
+trap cleanup INT TERM
 
 print_usage() {
   cat <<'EOF'
@@ -168,6 +183,10 @@ main() {
   # Ensure tools
   ensure_tool bun oven-sh/bun/bun
   ensure_tool uv uv
+
+  # Kill existing processes on ports
+  kill_port_process 8000
+  kill_port_process 1420
 
   compile
 
